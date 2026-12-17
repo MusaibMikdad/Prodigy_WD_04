@@ -236,8 +236,15 @@ function Hero() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.85, ease, delay: 0.12 }}
           >
-            <div className="tx-portrait-frame">
-              <img src={PROFILE.portrait} alt={PROFILE.full} />
+            <div className="tx-portrait-stage">
+              <div className="tx-portrait-orbit" aria-hidden="true">
+                <span className="tx-orbit-line" />
+                <span className="tx-orbit-circle" />
+              </div>
+              <div className="tx-portrait-pill-back" aria-hidden="true" />
+              <div className="tx-portrait-frame">
+                <img src={PROFILE.portrait} alt={PROFILE.full} />
+              </div>
             </div>
 
             <a href="#portfolio" className="tx-rotate-badge" aria-label="Explore projects">
