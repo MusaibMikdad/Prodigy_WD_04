@@ -10,6 +10,8 @@ import {
   FileText,
   Plus,
   Minus,
+  LayoutGrid,
+  List,
 } from 'lucide-react';
 import {
   PROFILE,
@@ -389,6 +391,7 @@ function About() {
 
 function Portfolio({ onOpen }) {
   const [filter, setFilter] = useState('all');
+  const [viewMode, setViewMode] = useState('grid');
   const shown = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.filterTag === filter);
 
   return (
@@ -402,28 +405,51 @@ function Portfolio({ onOpen }) {
             </h2>
           </div>
 
-          <div className="tx-filters" role="tablist" aria-label="Filter projects">
-            {FILTERS.map((f) => {
-              const count =
-                f.id === 'all'
-                  ? PROJECTS.length
-                  : PROJECTS.filter((p) => p.filterTag === f.id).length;
-              return (
-                <button
-                  key={f.id}
-                  role="tab"
-                  aria-selected={filter === f.id}
-                  className={`tx-filter-btn ${filter === f.id ? 'is-active' : ''}`}
-                  onClick={() => setFilter(f.id)}
-                >
-                  {f.label} <span>({count})</span>
-                </button>
-              );
-            })}
+          <div className="tx-projects-controls">
+            <div className="tx-filters" role="tablist" aria-label="Filter projects">
+              {FILTERS.map((f) => {
+                const count =
+                  f.id === 'all'
+                    ? PROJECTS.length
+                    : PROJECTS.filter((p) => p.filterTag === f.id).length;
+                return (
+                  <button
+                    key={f.id}
+                    role="tab"
+                    aria-selected={filter === f.id}
+                    className={`tx-filter-btn ${filter === f.id ? 'is-active' : ''}`}
+                    onClick={() => setFilter(f.id)}
+                  >
+                    {f.label} <span>({count})</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="tx-view-toggle" role="group" aria-label="Project layout">
+              <button
+                type="button"
+                className={`tx-view-btn ${viewMode === 'grid' ? 'is-active' : ''}`}
+                onClick={() => setViewMode('grid')}
+                aria-label="Grid view"
+                aria-pressed={viewMode === 'grid'}
+              >
+                <LayoutGrid size={16} />
+              </button>
+              <button
+                type="button"
+                className={`tx-view-btn ${viewMode === 'list' ? 'is-active' : ''}`}
+                onClick={() => setViewMode('list')}
+                aria-label="List view"
+                aria-pressed={viewMode === 'list'}
+              >
+                <List size={16} />
+              </button>
+            </div>
           </div>
         </div>
 
-        <div className="tx-projects-grid">
+        <div className={viewMode === 'list' ? 'tx-projects-list' : 'tx-projects-grid'}>
           <AnimatePresence mode="popLayout">
             {shown.map((p) => (
               <motion.article
