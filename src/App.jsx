@@ -37,16 +37,16 @@ const FILTERS = [
 ];
 
 const SKILL_CAPSULES = [
-  { code: 'Re', level: '95%', name: 'React & Vite' },
-  { code: 'Nx', level: '90%', name: 'Next.js' },
-  { code: 'Nd', level: '90%', name: 'Node & Express' },
-  { code: 'Ns', level: '85%', name: 'NestJS' },
-  { code: 'Py', level: '92%', name: 'Python' },
-  { code: 'PT', level: '88%', name: 'PyTorch' },
-  { code: 'CV', level: '90%', name: 'YOLOv5/7/8' },
-  { code: 'NL', level: '88%', name: 'LSTM & NLP' },
-  { code: 'DB', level: '85%', name: 'MongoDB & SQL' },
-  { code: 'Io', level: '82%', name: 'Arduino & IoT' },
+  { logo: '/assets/img/skills/react.svg', level: '95%', name: 'React & Vite' },
+  { logo: '/assets/img/skills/nextjs.svg', level: '90%', name: 'Next.js' },
+  { logo: '/assets/img/skills/nodejs.svg', level: '90%', name: 'Node & Express' },
+  { logo: '/assets/img/skills/nestjs.svg', level: '85%', name: 'NestJS' },
+  { logo: '/assets/img/skills/python.svg', level: '92%', name: 'Python' },
+  { logo: '/assets/img/skills/pytorch.svg', level: '88%', name: 'PyTorch' },
+  { logo: '/assets/img/skills/yolo.svg', level: '90%', name: 'YOLOv5/7/8' },
+  { logo: '/assets/img/skills/nlp.svg', level: '88%', name: 'LSTM & NLP' },
+  { logo: '/assets/img/skills/mongodb.svg', level: '85%', name: 'MongoDB & SQL' },
+  { logo: '/assets/img/skills/arduino.svg', level: '82%', name: 'Arduino & IoT' },
 ];
 
 const CAPABILITIES = [
@@ -290,8 +290,10 @@ function SkillsMarquee() {
       <div className="tx-skills-track-wrap">
         <div className="tx-skills-track">
           {items.map((s, i) => (
-            <div className="tx-skill-capsule" key={`${s.code}-${i}`}>
-              <span className="tx-skill-icon">{s.code}</span>
+            <div className="tx-skill-capsule" key={`${s.name}-${i}`}>
+              <span className="tx-skill-icon">
+                <img src={s.logo} alt={s.name} />
+              </span>
               <span className="tx-skill-level">{s.level}</span>
               <span className="tx-skill-name">{s.name}</span>
             </div>
