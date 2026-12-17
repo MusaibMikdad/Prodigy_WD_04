@@ -29,6 +29,26 @@ export const STACK_MARQUEE = [
 
 export const PROJECTS = [
   {
+    id: 'veyronix',
+    title: 'VEYRONIX',
+    subtitle: 'Editorial men & women apparel and accessories storefront with cart, wishlist and dark mode',
+    category: 'Web',
+    filterTag: 'web',
+    year: '2026',
+    image: '/assets/img/portfolio/veyronix.jpg',
+    duration: 'December 2026',
+    stack: ['React', 'Vite', 'Tailwind CSS'],
+    description: [
+      'An editorial e-commerce storefront for men and women apparel and accessories, featuring curated hero showcases, new arrivals, top products, and customer testimonials.',
+      'Includes an interactive slide-over cart drawer, quick-order modal, wishlist modal, persisted light/dark theme toggle, AOS scroll animations, and a welcome voiceover.',
+      'Built with React, Vite, and Tailwind CSS with responsive layouts and smooth micro-interactions.',
+    ],
+    links: {
+      github: 'https://github.com/MusaibMikdad/VEYRONIX',
+      live: 'https://veyronix-pi.vercel.app/',
+    },
+  },
+  {
     id: 'fifa-world-cup',
     title: 'FIFA World Cup 2026 Hub',
     subtitle: 'Real-time match companion with live scoreboards, brackets and a streaming directory',
