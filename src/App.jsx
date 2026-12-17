@@ -465,7 +465,6 @@ function Portfolio({ onOpen }) {
                   className="tx-project-thumb"
                   onClick={() => onOpen(p)}
                   aria-label={`View ${p.title}`}
-                  style={{ width: '100%' }}
                 >
                   <img src={p.image} alt={p.title} loading="lazy" />
                   <span className="tx-project-view-pill">

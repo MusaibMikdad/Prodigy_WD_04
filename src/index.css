@@ -792,15 +792,21 @@ p {
 
 .tx-projects-list .tx-project-card {
   flex-direction: row;
-  align-items: stretch;
+  align-items: center;
 }
 
 .tx-projects-list .tx-project-thumb {
-  width: 280px;
+  width: 210px;
+  height: 140px;
   flex-shrink: 0;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: auto;
   border-bottom: 0;
   border-right: 1px solid var(--border);
+}
+
+.tx-projects-list .tx-project-body {
+  padding: 18px 24px;
+  gap: 6px;
 }
 
 @media (max-width: 768px) {
@@ -832,6 +838,7 @@ p {
 
 .tx-project-thumb {
   position: relative;
+  width: 100%;
   aspect-ratio: 16 / 10;
   background: #0d0c0c;
   overflow: hidden;
